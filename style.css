@@ -1,0 +1,12 @@
+:root {
+  --color: #1f4e8c;
+  --fondo: #f4f6f8;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Open Sans", Arial, sans-serif; background: var(--fondo); color: #1f2937; }
+header { background: var(--color); color: #fff; padding: 24px; text-align: center; }
+main { max-width: 760px; margin: 24px auto; padding: 0 16px; }
+section { background: #fff; border-radius: 10px; padding: 16px 20px; margin-bottom: 16px; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+h2 { color: var(--color); margin-top: 0; }
+.tarjeta { display: inline-block; border: 2px solid var(--color); border-radius: 8px; padding: 8px 14px; margin: 4px; }
+footer { text-align: center; color: #6b7280; padding: 16px; font-size: 14px; }

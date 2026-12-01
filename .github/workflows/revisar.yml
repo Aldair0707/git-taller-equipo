@@ -1,0 +1,22 @@
+name: Revisar sitio
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verificar que existen los archivos principales
+        run: |
+          test -f index.html
+          test -f style.css
+          test -f script.js
+      - name: Verificar que no quedaron marcas de conflicto
+        run: |
+          if grep -rnE '^(<<<<<<<|=======|>>>>>>>)' --include='*.html' --include='*.css' --include='*.js' --include='*.md' . ; then
+            echo "Quedaron marcas de conflicto sin resolver"; exit 1
+          fi
